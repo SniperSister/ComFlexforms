@@ -20,6 +20,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Mail\Mail;
 use Joomla\CMS\Mail\MailHelper;
 use Joomla\CMS\MVC\Model\ItemModel;
+use Joomla\CMS\Object\CMSObject;
 use Joomla\Utilities\ArrayHelper;
 
 /**
@@ -66,9 +67,9 @@ class FormModel extends ItemModel
                     throw new \Exception(Text::_('NOT_FOUND'), 404);
                 }
 
-                // Convert the JTable to a clean JObject.
+                // Convert the table to a clean CMSObject.
                 $properties  = $table->getProperties(1);
-                $this->_item = ArrayHelper::toObject($properties, 'JObject');
+                $this->_item = ArrayHelper::toObject($properties, CMSObject::class);
                 $this->_item->flexforms_form_id = $this->_item->id;
             }
         }

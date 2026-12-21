@@ -28,6 +28,13 @@ use Joomla\Event\SubscriberInterface;
  */
 class Flexforms extends CMSPlugin implements SubscriberInterface
 {
+    // Used by the form layouts
+    protected $item;
+
+    protected $form;
+
+    protected $route;
+
     public static function getSubscribedEvents(): array
     {
         return ['onContentPrepare' => 'onContentPrepare'];

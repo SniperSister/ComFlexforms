@@ -24,6 +24,6 @@ class MailTemplateEvent extends DataAwareEvent
 
     public function getMail(): MailTemplate
     {
-        return $this->arguments['data'];
+        return $this->arguments['mail'];
     }
 }

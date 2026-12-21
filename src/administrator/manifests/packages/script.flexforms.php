@@ -8,6 +8,8 @@
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Log\Log;
+
 /**
  * Flexforms installer class
  *
@@ -53,7 +55,7 @@ class Pkg_FlexformsInstallerScript
         // Check the minimum PHP version
         if (!version_compare(PHP_VERSION, $this->minimumPHPVersion, 'ge')) {
             $msg = "<p>You need PHP $this->minimumPHPVersion or later to install this package</p>";
-            JLog::add($msg, JLog::WARNING, 'jerror');
+            Log::add($msg, Log::WARNING, 'jerror');
 
             return false;
         }
@@ -61,7 +63,7 @@ class Pkg_FlexformsInstallerScript
         // Check the minimum Joomla! version
         if (!version_compare(JVERSION, $this->minimumJoomlaVersion, 'ge')) {
             $msg = "<p>You need Joomla! $this->minimumJoomlaVersion or later to install this component</p>";
-            JLog::add($msg, JLog::WARNING, 'jerror');
+            Log::add($msg, Log::WARNING, 'jerror');
 
             return false;
         }
@@ -69,7 +71,7 @@ class Pkg_FlexformsInstallerScript
         // Check the maximum Joomla! version
         if (!version_compare(JVERSION, $this->maximumJoomlaVersion, 'le')) {
             $msg = "<p>You need Joomla! $this->maximumJoomlaVersion or earlier to install this component</p>";
-            JLog::add($msg, JLog::WARNING, 'jerror');
+            Log::add($msg, Log::WARNING, 'jerror');
 
             return false;
         }
