@@ -9,8 +9,6 @@
 
 namespace Djumla\Component\Flexforms\Site\Helper;
 
-use Joomla\CMS\Filesystem\File;
-
 /**
  * Class FlexformsHelpersLayout
  *
@@ -33,9 +31,9 @@ class LayoutHelper
         $layoutParts = explode(".", $layoutName);
 
         if ($layoutParts[0] == "com") {
-            $path = JPATH_SITE . "/components/com_flexforms/views/form/tmpl/" . $layoutParts[1] . ".php";
+            $path = JPATH_SITE . "/components/com_flexforms/tmpl/form/" . $layoutParts[1] . ".php";
 
-            if (!File::exists($path)) {
+            if (!is_file($path)) {
                 throw new \Exception("Invalid layout");
             }
 
@@ -45,7 +43,7 @@ class LayoutHelper
         if ($layoutParts[0] == "tpl") {
             $path = JPATH_SITE . "/templates/" . $layoutParts[1] . "/html/com_flexforms/form/" . $layoutParts[2] . ".php";
 
-            if (!File::exists($path)) {
+            if (!is_file($path)) {
                 throw new \Exception("Invalid layout");
             }
 
@@ -55,7 +53,7 @@ class LayoutHelper
         if ($layoutParts[0] == "media") {
             $path = JPATH_SITE . "/media/com_flexforms/forms/" . $formName . ".php";
 
-            if (!File::exists($path)) {
+            if (!is_file($path)) {
                 throw new \Exception("Invalid layout");
             }
 

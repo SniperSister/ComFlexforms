@@ -49,8 +49,8 @@ class Mailing
 
     public function sendSenderMail()
     {
-        // Check mail subject
-        if ($this->item->sender_subject == "") {
+        // Check mail subject, mail templates bring their own
+        if ($this->item->sender_mail_type != "1" && $this->item->sender_subject == "") {
             throw new \Exception("Missing sender mail subject");
         }
 
@@ -230,8 +230,8 @@ class Mailing
     {
         $dispatcher = Factory::getApplication()->getDispatcher();
 
-        // Check that the subject exists
-        if ($this->item->owner_subject == "") {
+        // Check that the subject exists, mail templates bring their own
+        if ($this->item->owner_mail_type != "1" && $this->item->owner_subject == "") {
             throw new \Exception("Missing owner mail subject");
         }
 

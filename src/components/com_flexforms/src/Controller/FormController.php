@@ -128,7 +128,7 @@ class FormController extends BaseController
                 [
                     'form' => $item,
                     'jform' => $model->getFormDefinition(),
-                    'data' => $data,
+                    'data' => $inputData,
                     'successMessage' => $successMessage
                 ]
             )
